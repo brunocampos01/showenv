@@ -42,44 +42,43 @@ This prints the report and saves two files in the project folder:
 - `config_env.txt`: system, Python, pip, disk usage and packages
 - `structure_project.txt`: folder structure
 
-The terminal view looks like this (in color in a real terminal):
+The terminal view looks like this (in color, with rounded boxes, in a real terminal; see the screenshot above):
 ```text
 Project ~/projects/demo
-╭─ System ───────────────────────────────────────────────────────────────╮
-│ OS       Ubuntu 24.04.1 LTS                                            │
-│ Kernel   Linux 6.8.0-49-generic                                        │
-│ Machine  x86_64                                                        │
-╰────────────────────────────────────────────────────────────────────────╯
-╭─ Python ───────────────────────────────────────────────────────────────╮
-│ Version     3.14.2 (CPython)                                           │
-│ Executable  ~/projects/demo/.venv/bin/python                           │
-│ pip         25.3                                                       │
-╰────────────────────────────────────────────────────────────────────────╯
-╭─ Disk usage ───────────────────────────────────────────────────────────╮
-│ data/                    3.7 MiB    ━━━━━━━━━━━━━━━━━━━━━       88%    │
-│ .venv/  virtual env    510.6 KiB    ━━╸                         12%    │
-│ total                    4.2 MiB                                       │
-╰────────────────────────────────────────────────────────────────────────╯
-╭─ Packages (7) ─────────────────────────────────────────────────────────╮
-│ markdown-it-py 4.3.0   pyfiglet 1.0.4    rich 15.0.0                   │
-│ mdurl 0.1.2            Pygments 2.21.0   showenv 3.0.0                 │
-│ pip 25.3                                                               │
-╰────────────────────────────────────────────────────────────────────────╯
-╭─ Project structure ────────────────────────────────────────────────────╮
-│ demo                                                                   │
-│ ├── data/                                                              │
-│ │   └── raw/                                                           │
-│ │       ├── test.csv                                                   │
-│ │       └── train.csv                                                  │
-│ ├── notebooks/                                                         │
-│ │   └── eda.ipynb                                                      │
-│ ├── README.md                                                          │
-│ └── src/                                                               │
-│     └── pkg/                                                           │
-│         └── __init__.py                                                │
-│                                                                        │
-│ 5 directories, 5 files                                                 │
-╰────────────────────────────────────────────────────────────────────────╯
++- System -------------------------------------------------------------+
+| OS       Ubuntu 24.04.1 LTS                                          |
+| Kernel   Linux 6.8.0-49-generic                                      |
+| Machine  x86_64                                                      |
++----------------------------------------------------------------------+
++- Python -------------------------------------------------------------+
+| Version     3.14.2 (CPython)                                         |
+| Executable  ~/projects/demo/.venv/bin/python                         |
+| pip         25.3                                                     |
++----------------------------------------------------------------------+
++- Disk usage ---------------------------------------------------------+
+| data/                    3.7 MiB    #####################       88%  |
+| .venv/  virtual env    510.6 KiB    ##                          12%  |
+| total                    4.2 MiB                                     |
++----------------------------------------------------------------------+
++- Packages (6) -------------------------------------------------------+
+| markdown-it-py 4.3.0   pip 25.3         Pygments 2.21.0              |
+| mdurl 0.1.2            pyfiglet 1.0.4   rich 15.0.0                  |
++----------------------------------------------------------------------+
++- Project structure --------------------------------------------------+
+| demo                                                                 |
+| +-- data/                                                            |
+| |   `-- raw/                                                         |
+| |       +-- test.csv                                                 |
+| |       `-- train.csv                                                |
+| +-- notebooks/                                                       |
+| |   `-- eda.ipynb                                                    |
+| +-- README.md                                                        |
+| `-- src/                                                             |
+|     `-- pkg/                                                         |
+|         `-- __init__.py                                              |
+|                                                                      |
+| 5 directories, 5 files                                               |
++----------------------------------------------------------------------+
 Saved config_env.txt, structure_project.txt in ~/projects/demo
 ```
 

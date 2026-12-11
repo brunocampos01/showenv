@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "showenv"
-version = "3.0.1"
+version = "3.0.2"
 description = "Report of a project's environment: OS, Python, pip, installed packages, disk usage and folder structure"
 readme = "README.md"
 requires-python = ">=3.10"
