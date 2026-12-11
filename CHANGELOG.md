@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.2 — 2026-12-11
+
+### Fixed
+- README on PyPI: the text sample of the terminal view was misaligned because PyPI's font draws box characters at a different width. The sample now uses ASCII boxes, which line up in any font.
+
 ## 3.0.1 — 2026-12-11
 
 ### Fixed
