@@ -1,0 +1,30 @@
+# Changelog
+
+## 3.0.0 — 2026-12-11
+
+A rewrite in pure Python. showenv no longer runs shell scripts or system tools.
+
+### Breaking
+- Requires Python 3.10 or newer.
+- The folder structure shows 3 levels by default; use `-L 0` for the full tree.
+- `showenv.showenv.install_prereq` was removed; use the `showenv` command or `showenv.cli.main`.
+
+### Added
+- Rich terminal view: colored banner, System and Python panels, disk-usage bars, package grid and colored tree.
+- Options: `PATH`, `--output-dir`, `--stdout`, `--json`, `--python`, `--max-depth`, `--exclude`, `--no-tree`, `--quiet`, `--version`.
+- Reports the project's own environment: the active virtualenv, or a virtualenv inside the project, before the interpreter running showenv.
+- Shows the URL a package was installed from, with credentials masked; the home folder is shown as `~`.
+- Disk usage of every virtualenv in the project, not only `venv*/`.
+- Works on Linux, macOS and Windows.
+- Tests and CI on all three systems.
+
+### Fixed
+- No longer runs `sudo apt install tree` on every run.
+- `--help` no longer runs the whole tool.
+- Reports are written to the output folder directly instead of into the installed package, which failed for system-wide installs.
+- The structure report no longer lists the report files themselves.
+- Installing showenv no longer pins unrelated packages (`virtualenv`, `click`, `wheel`, ...) or copies `.sh`/`.txt` files into `bin/`.
+- Paths with spaces or `[brackets]`, and file names the terminal can't encode, no longer break the output.
+
+## 2.0 and earlier
+Shell-script based versions; see the git history.
