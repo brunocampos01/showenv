@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1 — 2026-12-11
+
+### Fixed
+- README on PyPI: the screenshot and the footer icons were broken (relative links), and links to the changelog and release workflow now point to GitHub.
+- README shows a text sample of the terminal view, so the output is visible even where images aren't.
+
 ## 3.0.0 — 2026-12-11
 
 A rewrite in pure Python. showenv no longer runs shell scripts or system tools.

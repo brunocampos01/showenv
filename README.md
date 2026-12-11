@@ -1,7 +1,7 @@
 # Show Env
 Report of Project Environment
 
-```shell script
+```text
          __
    _____/ /_  ____ _      _____  ____ _   __
   / ___/ __ \/ __ \ | /| / / _ \/ __ \ | / /
@@ -19,21 +19,21 @@ Report of Project Environment
 
 It works on Linux, macOS and Windows and needs no system tools (no `tree`, `du`, `bash` or `sudo`).
 
-![showenv output](docs/screenshot.svg)
+![showenv output](https://raw.githubusercontent.com/brunocampos01/showenv/master/docs/screenshot.svg)
 
 ## Install
-```shell script
+```shell
 pip install showenv
 ```
 or, to keep it out of your project's environment:
-```shell script
+```shell
 pipx install showenv
 ```
 
 Requires Python 3.10 or newer.
 
 ## Usage
-```shell script
+```shell
 cd <REPOSITORY_TO_ANALYSE>
 showenv
 ```
@@ -42,7 +42,48 @@ This prints the report and saves two files in the project folder:
 - `config_env.txt`: system, Python, pip, disk usage and packages
 - `structure_project.txt`: folder structure
 
-Running it again overwrites them. Add them to your `.gitignore` if you don't want to commit them.
+The terminal view looks like this (in color in a real terminal):
+```text
+Project ~/projects/demo
+╭─ System ───────────────────────────────────────────────────────────────╮
+│ OS       Ubuntu 24.04.1 LTS                                            │
+│ Kernel   Linux 6.8.0-49-generic                                        │
+│ Machine  x86_64                                                        │
+╰────────────────────────────────────────────────────────────────────────╯
+╭─ Python ───────────────────────────────────────────────────────────────╮
+│ Version     3.14.2 (CPython)                                           │
+│ Executable  ~/projects/demo/.venv/bin/python                           │
+│ pip         25.3                                                       │
+╰────────────────────────────────────────────────────────────────────────╯
+╭─ Disk usage ───────────────────────────────────────────────────────────╮
+│ data/                    3.7 MiB    ━━━━━━━━━━━━━━━━━━━━━       88%    │
+│ .venv/  virtual env    510.6 KiB    ━━╸                         12%    │
+│ total                    4.2 MiB                                       │
+╰────────────────────────────────────────────────────────────────────────╯
+╭─ Packages (7) ─────────────────────────────────────────────────────────╮
+│ markdown-it-py 4.3.0   pyfiglet 1.0.4    rich 15.0.0                   │
+│ mdurl 0.1.2            Pygments 2.21.0   showenv 3.0.0                 │
+│ pip 25.3                                                               │
+╰────────────────────────────────────────────────────────────────────────╯
+╭─ Project structure ────────────────────────────────────────────────────╮
+│ demo                                                                   │
+│ ├── data/                                                              │
+│ │   └── raw/                                                           │
+│ │       ├── test.csv                                                   │
+│ │       └── train.csv                                                  │
+│ ├── notebooks/                                                         │
+│ │   └── eda.ipynb                                                      │
+│ ├── README.md                                                          │
+│ └── src/                                                               │
+│     └── pkg/                                                           │
+│         └── __init__.py                                                │
+│                                                                        │
+│ 5 directories, 5 files                                                 │
+╰────────────────────────────────────────────────────────────────────────╯
+Saved config_env.txt, structure_project.txt in ~/projects/demo
+```
+
+Running it again overwrites the files. Add them to your `.gitignore` if you don't want to commit them.
 
 ### Which Python is reported
 showenv reports the packages of the first interpreter it finds:
@@ -74,7 +115,7 @@ showenv [PATH] [options]
 The structure always leaves out version-control folders, caches (`__pycache__`, `.pytest_cache`, ...), `node_modules`, `*.egg-info` and virtualenvs.
 
 ### Examples
-```shell script
+```shell
 showenv --stdout                       # just look, don't save anything
 showenv ~/projects/api -o reports/     # inspect another folder, save elsewhere
 showenv --json --stdout > env.json     # for CI logs or bug reports
@@ -136,7 +177,7 @@ Packages (3)
 ```
 
 ## Development
-```shell script
+```shell
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
@@ -144,13 +185,13 @@ ruff check . && ruff format --check .
 ```
 
 ## Release
-1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](CHANGELOG.md).
+1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](https://github.com/brunocampos01/showenv/blob/master/CHANGELOG.md).
 2. Merge to `master`, then tag and push:
-   ```shell script
+   ```shell
    git tag v3.0.0
    git push origin v3.0.0
    ```
-3. The [Release workflow](.github/workflows/release.yml) builds the package and publishes it to PyPI.
+3. The [Release workflow](https://github.com/brunocampos01/showenv/blob/master/.github/workflows/release.yml) builds the package and publishes it to PyPI.
 
 Publishing uses PyPI trusted publishing, so no token is stored in the repo.
 It needs a one-time setup on PyPI: *Manage project → Publishing → Add a trusted publisher* with
@@ -159,13 +200,13 @@ owner `brunocampos01`, repository `showenv`, workflow `release.yml` and environm
 ---
 
 <p  align="center">
-	<a href="mailto:brunocampos01@gmail.com" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/email.png" width="30">
+	<a href="mailto:brunocampos01@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/email.png" width="30">
 	</a>
-	<a href="https://stackoverflow.com/users/8329698/bruno-campos" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/stackoverflow.png" width="30">
+	<a href="https://stackoverflow.com/users/8329698/bruno-campos" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/stackoverflow.png" width="30">
 	</a>
-	<a href="https://www.linkedin.com/in/brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/linkedin.png" width="30">
+	<a href="https://www.linkedin.com/in/brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/linkedin.png" width="30">
 	</a>
-	<a href="https://github.com/brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/github.png" width="30"></a>
-	<a href="https://medium.com/@brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/medium.png" width="30">
+	<a href="https://github.com/brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/github.png" width="30"></a>
+	<a href="https://medium.com/@brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/medium.png" width="30">
 	</a>
 </p>
