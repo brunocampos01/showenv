@@ -198,14 +198,10 @@ owner `brunocampos01`, repository `showenv`, workflow `release.yml` and environm
 
 ---
 
-<p  align="center">
-	<a href="mailto:brunocampos01@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/email.png" width="30">
-	</a>
-	<a href="https://stackoverflow.com/users/8329698/bruno-campos" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/stackoverflow.png" width="30">
-	</a>
-	<a href="https://www.linkedin.com/in/brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/linkedin.png" width="30">
-	</a>
-	<a href="https://github.com/brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/github.png" width="30"></a>
-	<a href="https://medium.com/@brunocampos01" target="_blank"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/medium.png" width="30">
-	</a>
+<p align="center">
+<img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/email.png" width="30" alt="email: brunocampos01@gmail.com" title="brunocampos01@gmail.com">
+<a href="https://stackoverflow.com/users/8329698/bruno-campos"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/stackoverflow.png" width="30" alt="stackoverflow"></a>
+<a href="https://www.linkedin.com/in/brunocampos01"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/linkedin.png" width="30" alt="linkedin"></a>
+<a href="https://github.com/brunocampos01"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/github.png" width="30" alt="github"></a>
+<a href="https://medium.com/@brunocampos01"><img src="https://raw.githubusercontent.com/brunocampos01/brunocampos01/main/images/medium.png" width="30" alt="medium"></a>
 </p>
