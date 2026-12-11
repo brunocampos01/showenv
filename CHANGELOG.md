@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.3 — 2026-12-11
+
+### Fixed
+- README footer on PyPI: removed the extra blue envelope PyPI adds to email links and the underlines between icons.
+
 ## 3.0.2 — 2026-12-11
 
 ### Fixed
