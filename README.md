@@ -19,7 +19,7 @@ Report of Project Environment
 
 It works on Linux, macOS and Windows and needs no system tools (no `tree`, `du`, `bash` or `sudo`).
 
-![showenv output](https://raw.githubusercontent.com/brunocampos01/showenv/master/docs/screenshot.svg)
+![showenv output](https://raw.githubusercontent.com/brunocampos01/showenv/main/docs/screenshot.svg)
 
 ## Install
 ```shell
@@ -184,13 +184,13 @@ ruff check . && ruff format --check .
 ```
 
 ## Release
-1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](https://github.com/brunocampos01/showenv/blob/master/CHANGELOG.md).
-2. Merge to `master`, then tag and push:
+1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](https://github.com/brunocampos01/showenv/blob/main/CHANGELOG.md).
+2. Merge to `main`, then tag and push:
    ```shell
    git tag v3.0.0
    git push origin v3.0.0
    ```
-3. The [Release workflow](https://github.com/brunocampos01/showenv/blob/master/.github/workflows/release.yml) builds the package and publishes it to PyPI.
+3. The [Release workflow](https://github.com/brunocampos01/showenv/blob/main/.github/workflows/release.yml) builds the package and publishes it to PyPI.
 
 Publishing uses PyPI trusted publishing, so no token is stored in the repo.
 It needs a one-time setup on PyPI: *Manage project → Publishing → Add a trusted publisher* with
