@@ -87,11 +87,12 @@ Running it again overwrites the files. Add them to your `.gitignore` if you don'
 ### Which Python is reported
 showenv reports the packages of the first interpreter it finds:
 1. the one given with `--python`
-2. the active virtualenv (`$VIRTUAL_ENV`)
+2. the active virtualenv (`$VIRTUAL_ENV`), if it is inside the project folder
 3. a virtualenv inside the project folder (any folder with a `pyvenv.cfg`, such as `.venv/`)
-4. the interpreter running showenv
+4. the active virtualenv or conda environment (`$VIRTUAL_ENV`, `$CONDA_PREFIX`)
+5. the interpreter running showenv
 
-So `pipx install showenv` followed by `showenv` in a project with a `.venv/` reports that project's packages.
+So `pipx install showenv` followed by `showenv` in a project with a `.venv/` reports that project's packages, and `showenv ~/projects/api` reports the packages of `api/.venv/` even while another virtualenv is active.
 
 ### Options
 ```
@@ -187,8 +188,8 @@ ruff check . && ruff format --check .
 1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](https://github.com/brunocampos01/showenv/blob/main/CHANGELOG.md).
 2. Merge to `main`, then tag and push:
    ```shell
-   git tag v3.0.0
-   git push origin v3.0.0
+   git tag v3.1.0
+   git push origin v3.1.0
    ```
 3. The [Release workflow](https://github.com/brunocampos01/showenv/blob/main/.github/workflows/release.yml) builds the package and publishes it to PyPI.
 

@@ -45,7 +45,9 @@ class Node:
 
 
 def is_virtualenv(path: Path) -> bool:
-    return (path / "pyvenv.cfg").is_file()
+    # os.path.isfile, not Path.is_file: before Python 3.14 the latter raises
+    # PermissionError for a folder the user can't read.
+    return os.path.isfile(os.path.join(path, "pyvenv.cfg"))
 
 
 def _excluded(entry: os.DirEntry[str], rel: str, patterns: Iterable[str]) -> bool:
@@ -69,7 +71,8 @@ def scan_tree(
     patterns. A pattern matches entry names at any depth; one starting with ``/``
     matches the path relative to ``root`` instead.
     """
-    patterns = (*DEFAULT_EXCLUDE, *exclude)
+    # "data/" means the folder "data": names never end with a slash
+    patterns = (*DEFAULT_EXCLUDE, *(p.rstrip("/") or p for p in exclude))
 
     def walk(path: Path, rel: str, depth: int) -> list[Node]:
         try:

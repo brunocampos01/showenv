@@ -94,3 +94,41 @@ def test_home_directory_is_abbreviated(tmp_path, monkeypatch):
 def test_unusable_interpreter_raises_probe_error(tmp_path):
     with pytest.raises(ProbeError):
         collect_report(tmp_path, python=str(tmp_path / "no-such-python"))
+
+
+@pytest.fixture(autouse=True)
+def no_active_conda(monkeypatch):
+    monkeypatch.delenv("CONDA_PREFIX", raising=False)
+
+
+def test_project_virtualenv_wins_over_an_active_one_elsewhere(fake_venv, tmp_path, monkeypatch):
+    other = tmp_path / "other-env"
+    venv.create(other, with_pip=False)
+    monkeypatch.setenv("VIRTUAL_ENV", str(other))
+
+    report = collect_report(fake_venv.parent)
+
+    assert [p.name for p in report.packages] == ["secretpkg"]
+
+
+def test_active_conda_environment_is_used(fake_venv, tmp_path, monkeypatch):
+    monkeypatch.setenv("CONDA_PREFIX", str(fake_venv))
+
+    report = collect_report(tmp_path)
+
+    assert [p.name for p in report.packages] == ["secretpkg"]
+
+
+def test_a_broken_package_does_not_hide_the_others(tmp_path):
+    env = tmp_path / ".venv"
+    venv.create(env, with_pip=False)
+    site = next(
+        env.glob("Lib/site-packages" if sys.platform == "win32" else "lib/python*/site-packages")
+    )
+    for name, meta in [("good-1.0", "Name: good\nVersion: 1.0\n"), ("broken-0", "Name: broken\n")]:
+        (site / f"{name}.dist-info").mkdir()
+        (site / f"{name}.dist-info" / "METADATA").write_text(f"Metadata-Version: 2.1\n{meta}")
+
+    report = collect_report(tmp_path)
+
+    assert {(p.name, p.version) for p in report.packages} == {("good", "1.0"), ("broken", "?")}

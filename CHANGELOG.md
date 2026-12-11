@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.1.0 — 2026-12-11
+
+### Changed
+- `showenv PATH` reports the virtualenv inside `PATH` even when another virtualenv is active; the active one is used only when the project has none.
+- An active conda environment (`$CONDA_PREFIX`) is reported when there is no virtualenv.
+
+### Fixed
+- With a home folder of `/` (common in containers), every `/` in the report was turned into `~`.
+- One broken package (missing name or version) no longer stops the whole package list; its version is shown as `?`.
+- Error output of the inspected interpreter that isn't valid in the console encoding no longer crashes showenv.
+- A folder showenv can't read no longer crashes it, or hides the project's virtualenv, on Python 3.10–3.13.
+- `--max-depth` rejects negative numbers instead of silently showing one level.
+- A report folder that can't be created or written gives a clear error instead of a traceback.
+- `--exclude data/` (with a trailing slash) now works like `--exclude data`.
+- Report files saved in a folder with `[brackets]` in its name are no longer listed in the structure.
+
+### CI
+- Tests also run on Python 3.11 and 3.13; workflows use read-only permissions.
+- The release workflow runs lint and tests before it publishes to PyPI.
+
 ## 3.0.3 — 2026-12-11
 
 ### Fixed

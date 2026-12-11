@@ -23,8 +23,9 @@ def _mask_userinfo(match: re.Match[str]) -> str:
 def redact(text: str, home: str | None = None) -> str:
     """Mask credentials in URLs and, if ``home`` is given, replace it with ``~``."""
     text = _URL_USERINFO.sub(_mask_userinfo, text)
-    if home:
-        home = home.rstrip("\\/")
+    home = (home or "").rstrip("\\/")
+    # A root home ("/", "C:\\") would turn every path separator into "~".
+    if home and not home.endswith(":"):
         for variant in {home, home.replace("\\", "/")}:
             pattern = re.escape(variant) + r"(?=[\\/]|$)"
             text = re.sub(pattern, "~", text, flags=re.IGNORECASE)

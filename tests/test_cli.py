@@ -140,3 +140,35 @@ def test_names_the_terminal_cannot_encode_do_not_crash(project, monkeypatch):
 
     sys.stdout.flush()
     assert b"???.txt" in raw.getvalue()
+
+
+def test_negative_max_depth_is_a_usage_error(project, capsys):
+    assert main(["--max-depth", "-1"]) == 2
+
+    assert "must be 0 or more" in capsys.readouterr().err
+    assert files_in(project) == {"README.md"}
+
+
+def test_unwritable_output_dir_fails_with_a_message(project, capsys):
+    blocker = project / "taken"
+    blocker.write_text("a file, not a folder")
+
+    assert main(["--quiet", "--output-dir", str(blocker / "reports")]) == 1
+
+    assert "cannot save the report" in capsys.readouterr().err
+
+
+def test_reports_in_a_bracketed_output_dir_are_not_listed(project):
+    out_dir = project / "[reports]"
+    main(["--quiet", "-o", str(out_dir)])
+    main(["--quiet", "-o", str(out_dir)])
+
+    structure = (out_dir / "structure_project.txt").read_text(encoding="utf-8")
+    assert not any(name in structure for name in REPORT_FILES)
+
+
+def test_exclude_accepts_a_trailing_slash(project):
+    main(["--quiet", "--exclude", "src/"])
+
+    structure = (project / "structure_project.txt").read_text(encoding="utf-8")
+    assert "src" not in structure

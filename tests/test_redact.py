@@ -33,3 +33,8 @@ def test_abbreviates_windows_home_in_paths_and_file_urls():
 
 def test_does_not_abbreviate_a_longer_folder_name_that_starts_like_home():
     assert redact("/home/alicex/project", home="/home/alice") == "/home/alicex/project"
+
+
+def test_root_home_does_not_mangle_paths():
+    assert redact("/usr/bin/python", home="/") == "/usr/bin/python"
+    assert redact(r"C:\Python\python.exe", home="C:\\") == r"C:\Python\python.exe"

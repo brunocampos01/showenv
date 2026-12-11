@@ -27,7 +27,11 @@ except ImportError:
 packages, seen = [], set()
 if metadata is not None:
     for dist in metadata.distributions():
-        name = dist.metadata["Name"]
+        try:  # a broken install must not hide every other package
+            name = dist.metadata.get("Name")
+            version = dist.version or "?"
+        except Exception:
+            continue
         if not name or name.lower() in seen:
             continue
         seen.add(name.lower())
@@ -36,7 +40,7 @@ if metadata is not None:
             url = json.loads(dist.read_text("direct_url.json") or "{}").get("url")
         except Exception:
             pass
-        packages.append({"name": name, "version": dist.version, "url": url})
+        packages.append({"name": name, "version": version, "url": url})
 try:
     import pip
     pip_version = pip.__version__
@@ -97,25 +101,40 @@ class Report:
     disk_usage: list[DiskUsage]
 
 
-def _venv_python(env: Path) -> Path:
+def _env_python(env: Path) -> Path | None:
+    """The interpreter of a virtualenv or conda environment, if there is one."""
     if os.name == "nt":
-        return env / "Scripts" / "python.exe"
-    return env / "bin" / "python"
+        options = [env / "Scripts" / "python.exe", env / "python.exe"]
+    else:
+        options = [env / "bin" / "python"]
+    return next((p for p in options if os.path.isfile(p)), None)
+
+
+def _is_inside(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root)
+    except (OSError, ValueError):
+        return False
+    return True
 
 
 def find_python(root: Path) -> str:
     """The interpreter whose packages describe the project.
 
-    In order: the active virtualenv, a virtualenv inside the project folder, and
+    In order: the active virtualenv if it is inside the project, a virtualenv
+    inside the project folder, the active virtualenv or conda environment, and
     finally the interpreter running showenv.
     """
-    active = os.environ.get("VIRTUAL_ENV")
-    candidates = [Path(active)] if active else []
+    active = [
+        Path(os.environ[var]) for var in ("VIRTUAL_ENV", "CONDA_PREFIX") if os.environ.get(var)
+    ]
+    candidates = [env for env in active if _is_inside(env, root)]
     with contextlib.suppress(OSError):
         candidates += sorted(p for p in root.iterdir() if p.is_dir() and is_virtualenv(p))
+    candidates += active
     for env in candidates:
-        python = _venv_python(env)
-        if python.is_file():
+        python = _env_python(env)
+        if python is not None:
             return str(python)
     return sys.executable
 
@@ -128,7 +147,10 @@ def _probe(python: str) -> dict:
             result = subprocess.run(
                 [python, "-c", _PROBE],
                 capture_output=True,
-                text=True,
+                # the probe's JSON is ASCII, but its error output may not be
+                encoding="utf-8",
+                errors="replace",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
                 cwd=empty,
                 timeout=_PROBE_TIMEOUT,
             )

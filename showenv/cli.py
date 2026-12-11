@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import sys
 from dataclasses import asdict
@@ -19,6 +20,13 @@ from showenv.tree import format_tree, scan_tree
 CONFIG_FILE = "config_env.txt"
 STRUCTURE_FILE = "structure_project.txt"
 DEFAULT_MAX_DEPTH = 3
+
+
+def _depth(value: str) -> int:
+    depth = int(value)
+    if depth < 0:
+        raise argparse.ArgumentTypeError(f"must be 0 or more, not {depth}")
+    return depth
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -46,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-L",
         "--max-depth",
-        type=int,
+        type=_depth,
         default=DEFAULT_MAX_DEPTH,
         metavar="N",
         help=f"folder levels to show in the structure (default: {DEFAULT_MAX_DEPTH}; 0 = no limit)",
@@ -72,7 +80,8 @@ def _own_files(root: Path, output_dir: Path) -> list[str]:
         rel = output_dir.resolve().relative_to(root).as_posix()
     except ValueError:
         return []
-    prefix = "/" if rel == "." else f"/{rel}/"
+    # escaped: a folder named "[draft]" is a literal name, not a pattern
+    prefix = "/" if rel == "." else f"/{glob.escape(rel)}/"
     return [prefix + CONFIG_FILE, prefix + STRUCTURE_FILE]
 
 
@@ -111,14 +120,18 @@ def main(argv: list[str] | None = None) -> int:
 
     saved: list[Path] = []
     if not args.stdout:
-        output_dir.mkdir(parents=True, exist_ok=True)
         outputs = {CONFIG_FILE: format_text(report)}
         if tree is not None:
             outputs[STRUCTURE_FILE] = format_tree(tree)
-        for name, content in outputs.items():
-            path = output_dir / name
-            path.write_text(content, encoding="utf-8")
-            saved.append(path)
+        try:
+            output_dir.mkdir(parents=True, exist_ok=True)
+            for name, content in outputs.items():
+                path = output_dir / name
+                path.write_text(content, encoding="utf-8")
+                saved.append(path)
+        except OSError as exc:
+            err.print(f"[bold red]error:[/] cannot save the report: {escape(str(exc))}")
+            return 1
 
     if args.json:
         data = asdict(report) | {"structure": asdict(tree) if tree else None}
