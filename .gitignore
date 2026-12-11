@@ -93,15 +93,7 @@ env.bak/
 venv.bak/
 
 # Virtualenv
-.Python
-[Bb]in
-[Ii]nclude
-[Ll]ib
-[Ll]ib64
-[Ll]ocal
-[Ss]cripts
 pyvenv.cfg
-.venv
 pip-selfcheck.json
 
 # Spyder project settings
@@ -114,7 +106,9 @@ pip-selfcheck.json
 # mkdocs documentation
 /site
 
-# mypy
+# Linters and type checkers
+.ruff_cache/
+.pytest_cache/
 .mypy_cache/
 .dmypy.json
 dmypy.json
@@ -125,3 +119,7 @@ dmypy.json
 # IDE, text editor
 .idea/
 .vscode/*
+
+# showenv's own reports when run on this repo
+config_env.txt
+structure_project.txt

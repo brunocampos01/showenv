@@ -2,35 +2,35 @@
 Report of Project Environment
 
 ```shell script
-         __                                 
+         __
    _____/ /_  ____ _      _____  ____ _   __
   / ___/ __ \/ __ \ | /| / / _ \/ __ \ | / /
- (__  ) / / / /_/ / |/ |/ /  __/ / / / |/ / 
-/____/_/ /_/\____/|__/|__/\___/_/ /_/|___/  
-                                            
-
+ (__  ) / / / /_/ / |/ |/ /  __/ / / / |/ /
+/____/_/ /_/\____/|__/|__/\___/_/ /_/|___/
 ```
 
-It is a tool to show detailed information of:
-- Python
-- Pip
-- Libraries
-- OS
-- Disk usage
+`showenv` is a command-line tool that reports, for the project in the current folder:
+- OS and machine
+- Python version and interpreter
+- pip version
+- Installed packages, including the URL a package was installed from
+- Disk usage of `data/`, every virtualenv in the project, and the whole project
+- Folder structure
 
-## Requirements
-This project is tested with:
+It works on Linux, macOS and Windows and needs no system tools (no `tree`, `du`, `bash` or `sudo`).
 
-| Requisite      | Version             |
-|----------------|---------------------|
-| Python         | 3.9.1               |
-| Pip            | 21.2.4              |
-| Debian distros | Ubuntu/Linux Mint   |
+![showenv output](docs/screenshot.svg)
 
 ## Install
 ```shell script
 pip install showenv
 ```
+or, to keep it out of your project's environment:
+```shell script
+pipx install showenv
+```
+
+Requires Python 3.10 or newer.
 
 ## Usage
 ```shell script
@@ -38,49 +38,90 @@ cd <REPOSITORY_TO_ANALYSE>
 showenv
 ```
 
+This prints the report and saves two files in the project folder:
+- `config_env.txt`: system, Python, pip, disk usage and packages
+- `structure_project.txt`: folder structure
+
+Running it again overwrites them. Add them to your `.gitignore` if you don't want to commit them.
+
+### Which Python is reported
+showenv reports the packages of the first interpreter it finds:
+1. the one given with `--python`
+2. the active virtualenv (`$VIRTUAL_ENV`)
+3. a virtualenv inside the project folder (any folder with a `pyvenv.cfg`, such as `.venv/`)
+4. the interpreter running showenv
+
+So `pipx install showenv` followed by `showenv` in a project with a `.venv/` reports that project's packages.
+
+### Options
+```
+showenv [PATH] [options]
+
+  PATH                  project folder to inspect (default: current folder)
+  -o, --output-dir DIR  where to save the two files (default: the project folder)
+  --stdout              only print the report; save no files
+  --json                print the report as JSON
+  --python PATH         interpreter to inspect
+  -L, --max-depth N     folder levels to show in the structure (default: 3; 0 = no limit)
+  -I, --exclude PATTERN leave matching names out of the structure; a leading /
+                        matches from the project root (repeatable)
+  --no-tree             skip the project structure
+  -q, --quiet           hide the banner
+  -V, --version         show the version
+  -h, --help            show help
+```
+
+The structure always leaves out version-control folders, caches (`__pycache__`, `.pytest_cache`, ...), `node_modules`, `*.egg-info` and virtualenvs.
+
+### Examples
+```shell script
+showenv --stdout                       # just look, don't save anything
+showenv ~/projects/api -o reports/     # inspect another folder, save elsewhere
+showenv --json --stdout > env.json     # for CI logs or bug reports
+showenv -L 0 -I "*.csv" -I /data       # full depth, without CSVs or the top-level data folder
+```
+
+## Privacy
+The report is meant to be shared, so showenv:
+- masks credentials in package URLs (`https://user:****@host/...`, `https://****@github.com/...`)
+- shows your home folder as `~`
+
+Check the files before publishing them anyway: package names and project folder names can still be private.
 
 ## Output: Report of Project Environment
-2 files generated in current project.
-
-- config_env.txt
+`config_env.txt`
 ```
-OS:
-Linux
-Distributor ID:	Ubuntu
-Description:	Ubuntu 19.04
-Release:	19.04
-Codename:	disco
+showenv 3.0.0 report
+Generated: 2026-12-11T08:41:00-03:00
+Project:   ~/projects/porto-seguro
 
-Python Version:
-Python 3.7.3
+System
+  OS       Ubuntu 24.04.1 LTS
+  Kernel   Linux 6.8.0-49-generic
+  Machine  x86_64
 
-Pip Version:
-pip 19.1.1 from $HOME/projetos/challenges/kaggle/porto-seguro-safe-driver-prediction/src/environment/venv/lib/python3.7/site-packages/pip (python 3.7)
+Python
+  Version     3.12.3 (CPython)
+  Executable  ~/projects/porto-seguro/.venv/bin/python
+  pip         24.3.1
 
-Jupyter Version:
-4.4.0
+Disk usage
+  data   383.0 MiB
+  .venv  736.0 MiB  (virtual env)
+  total  1.3 GiB
 
---------------------------------------------------
-
-Disk Usage:
-
-data:
-383M	data/
-
-virtual env:
-736M	src/environment/venv/
-
-all:
-1,3G	.
+Packages (3)
+  numpy==2.1.3
+  pandas==2.2.3
+  internal-utils==0.4.0 @ https://****@github.com/acme/internal-utils.git
 ```
 
-- struture_project.txt
+`structure_project.txt`
 ```
 .
 ├── data
 │   ├── kaggle_submission.csv
 │   └── raw
-│       ├── datasets.zip
 │       ├── sample_submission.csv
 │       ├── test.csv
 │       └── train.csv
@@ -88,30 +129,32 @@ all:
 ├── notebooks
 │   └── porto_seguro_safe_driver.ipynb
 ├── README.md
-├── references
-│   └── porto-seguro-vector-logo.png
 └── src
-    └── environment
-        ├── config_env.txt
-        ├── container
-        │   └── Dockerfile
-        ├── create_requirements.sh
-        ├── create_virtual_env.sh
-        ├── __init__.py
-        ├── jupyter_notebook_config.py
-        ├── makefile
-        ├── prepare_env.py
-        ├── README.md
-        ├── requirements.txt
-        ├── show_config_env.sh
-        ├── show_struture_project.sh
-        ├── struture_project.txt
-        ├── test_environment.py
-        ├── venv
-        └── virtualenv_requirements.txt
+    └── features.py
 
-8 directories, 24 files
+4 directories, 9 files
 ```
+
+## Development
+```shell script
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+ruff check . && ruff format --check .
+```
+
+## Release
+1. Update `version` in `pyproject.toml` and add an entry to [CHANGELOG.md](CHANGELOG.md).
+2. Merge to `master`, then tag and push:
+   ```shell script
+   git tag v3.0.0
+   git push origin v3.0.0
+   ```
+3. The [Release workflow](.github/workflows/release.yml) builds the package and publishes it to PyPI.
+
+Publishing uses PyPI trusted publishing, so no token is stored in the repo.
+It needs a one-time setup on PyPI: *Manage project → Publishing → Add a trusted publisher* with
+owner `brunocampos01`, repository `showenv`, workflow `release.yml` and environment `pypi`.
 
 ---
 
